@@ -31,6 +31,7 @@ const firebaseConfig = {
   storageBucket: config.storageBucket,
   messagingSenderId: config.messagingSenderId,
   appId: config.appId,
+  oAuthClientId: config.oAuthClientId,
 };
 
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
