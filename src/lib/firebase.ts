@@ -25,7 +25,10 @@ import {
 import config from '../../firebase-applet-config.json';
 
 const firebaseConfig = {
-  apiKey: config.apiKey,
+  // The Firebase Web API key is a public client identifier, but it is kept out
+  // of version control to satisfy secret-scanning (SonarQube json:S6418) and to
+  // allow per-environment keys. Supply it via the VITE_FIREBASE_API_KEY env var.
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || config.apiKey,
   authDomain: config.authDomain,
   projectId: config.projectId,
   storageBucket: config.storageBucket,
