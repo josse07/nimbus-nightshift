@@ -34,7 +34,8 @@ const firebaseConfig = {
   storageBucket: config.storageBucket,
   messagingSenderId: config.messagingSenderId,
   appId: config.appId,
-  oAuthClientId: config.oAuthClientId,
+  // Kept out of the committed config (SonarQube json:S6418); supply via env.
+  oAuthClientId: import.meta.env.VITE_FIREBASE_OAUTH_CLIENT_ID || config.oAuthClientId,
 };
 
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
